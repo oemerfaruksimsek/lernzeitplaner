@@ -38,7 +38,7 @@ Code-Pfade beziehen sich auf `src/lernzeitplaner/`, Tests auf `tests/`.
 | REQ-09 Überplanungswarnung | SD-01; `PlanResult`, `DAILY_PLAN_LIMIT_MINUTES` | `PlanningService.plan_session`, `SqliteSessionRepository.planned_minutes_on` | TC-11, TC-20, AT-07.1, AT-07.2 |
 | REQ-10 Lernzeit erfassen | AD-01 (UC-04), `SessionKind.DONE`, `Clock` | `PlanningService.log_session`, `cmd_log` | TC-03, TC-12, TC-13b, TC-22, AT-04.1 |
 | REQ-11 Zukunftsdatum ablehnen | AD-01, CFG in Whitebox-Entwurf | `PlanningService.log_session` | TC-13, AT-04.2 |
-| REQ-12 Soll-Ist-Auswertung | `ModuleProgress`, `ProgressService` | `ProgressService.module_progress`, `ModuleProgress.fulfillment_percent`, `cmd_progress` | TC-05, TC-14, TC-14b, TC-22, AT-05.1, AT-05.2 |
+| REQ-12 Soll-Ist-Auswertung | `ModuleProgress`, `ProgressService` | `ProgressService.module_progress`, `ModuleProgress.fulfillment_percent`, `cmd_progress` | TC-05, TC-14, TC-14b, TC-18, TC-22, AT-05.1, AT-05.2 |
 | REQ-13 Prüfungsübersicht | SD-02; `ExamOverview`, CFG in Whitebox-Entwurf | `ProgressService.exam_overview`, `cmd_exams` | TC-15, TC-16, AT-06.1, AT-06.1b, AT-06.2, AT-06.3 |
 
 ## 3 Post-Traceability der Qualitätsanforderungen

@@ -27,6 +27,7 @@ from lernzeitplaner.services.clock import Clock
 
 DEFAULT_DB_PATH = str(Path.home() / ".lernzeitplaner.db")
 EMPTY_VALUE = "–"
+TINY_HOURS_LABEL = "<0.1"  # BUG-03: statt irreführendem "0.0"
 EXIT_OK = 0
 EXIT_DOMAIN_ERROR = 1
 
@@ -47,8 +48,18 @@ def parse_date(text: str) -> date:
 
 
 def format_hours(hours: float | None) -> str:
-    """Stunden mit einer Nachkommastelle, None als Strich."""
-    return EMPTY_VALUE if hours is None else f"{hours:.1f}"
+    """
+    Formatiert Stunden mit einer Nachkommastelle.
+
+    Returns:
+    - Strich für None, "<0.1" für Werte über 0, die gerundet 0.0
+      ergäben (BUG-03), sonst z. B. "1.5".
+    """
+    if hours is None:
+        return EMPTY_VALUE
+    if 0 < hours < 0.05:
+        return TINY_HOURS_LABEL
+    return f"{hours:.1f}"
 
 
 def print_table(header: Sequence[str], rows: list[Sequence[str]]) -> None:
@@ -95,7 +106,8 @@ def cmd_exam_new(services: Services, args: argparse.Namespace) -> None:
     )
     print(
         f"Prüfung erfasst: Modul {exam.module_id} am "
-        f"{exam.exam_date.isoformat()}, Ziel {exam.target_hours:.1f} h"
+        f"{exam.exam_date.isoformat()}, "
+        f"Ziel {format_hours(exam.target_hours)} h"
     )
 
 

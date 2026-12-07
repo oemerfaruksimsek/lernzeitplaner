@@ -10,6 +10,7 @@ Format nach [Keep a Changelog](https://keepachangelog.com/de/1.1.0/), Versionen 
 - CI-Pipeline (GitHub Actions) und Pull-Request-Vorlage
 - Reflexion
 ### Behoben
+- Sehr kleine Lernziele werden als „<0.1“ statt „0.0“ angezeigt (#8, BUG-03).
 - Kein Stacktrace mehr, wenn sich die Datenbankdatei nicht öffnen lässt (#13, BUG-04). Gefunden im
   explorativen Test unter Windows.
 
