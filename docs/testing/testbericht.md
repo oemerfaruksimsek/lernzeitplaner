@@ -2,8 +2,8 @@
 
 | Feld | Wert |
 |------|------|
-| Version | v0.9 |
-| Umgebung | lokal: Python 3.13, `unittest`, SQLite 3, Linux. |
+| Version | v1.0 |
+| Umgebung | lokal: Python 3.13, `unittest`, SQLite 3, Linux. Zusätzlich ist eine CI-Matrix konfiguriert (Python 3.10/3.13 × Ubuntu/Windows/macOS). ✏️ Ergebnis nach dem ersten Push im Actions-Tab prüfen und hier eintragen. |
 | Befehl | `python -m unittest discover -s tests -t .` |
 
 ## 1 Ergebnisse je Teststufe
@@ -29,7 +29,7 @@ einem Szenario lässt die übrigen weiterlaufen.
 | NFR-02c (Erstnutzer ≤ 5 min) | AT-08 (manuell) | ✏️ noch durchzuführen |
 | NFR-03 (kein Netzwerk) | TC-33 | ✅ |
 | NFR-04 (ruff, Docstrings, Testbarkeit) | ruff, Komponententests mit Test-Doubles | ✅ 0 Befunde |
-| NFR-05 (nur Standardbibliothek) | `dependencies = []` | ✅ lokal |
+| NFR-05 (nur Standardbibliothek) | `dependencies = []`, CI-Matrix | ✅ lokal, ✏️ CI-Ergebnis eintragen |
 
 ## 2 Überdeckung
 Anweisungsüberdeckung **100 %** in allen Modulen von `src/lernzeitplaner`, gemessen mit `trace` aus

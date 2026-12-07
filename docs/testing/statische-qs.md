@@ -21,7 +21,7 @@ bevor eine Maßnahme festgelegt wurde.
 | `D401` | Docstring soll im Imperativ beginnen. | **False Positive**: Die Regel prüft englische Grammatik, die Docstrings sind deutsch. | Regel in `pyproject.toml` deaktiviert, mit Begründung im Kommentar |
 
 **Ergebnis:** `ruff check .` → *All checks passed*, `ruff format --check .` → alle Dateien
-formatiert.
+formatiert. Die CI-Pipeline prüft beides bei jedem Push.
 
 ## 3 Code-Review mit Checkliste
 Informelles Review vor dem Release v0.3, Timebox 45 Minuten. Checkliste nach Vorlesung QS I,

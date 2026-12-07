@@ -37,7 +37,8 @@ python -m unittest discover -s tests -t .            # alle Stufen
 python -m unittest discover -s tests/component -t .  # nur eine Stufe
 ```
 
-Ohne Installation vorher `PYTHONPATH=src` setzen.
+Ohne Installation vorher `PYTHONPATH=src` setzen. Die CI-Pipeline führt bei jedem Push und Pull
+Request Linter und alle Tests aus.
 
 ## 5 Ende- und Abbruchkriterien
 - **Ende:** Alle automatisierten Tests sind grün, `ruff` meldet 0 Befunde, die Anweisungsüberdeckung

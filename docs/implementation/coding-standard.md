@@ -1,7 +1,7 @@
 # Coding-Standard und Implementierungsrichtlinien
 
 Der Standard folgt Kapitel 5 des Kursbuchs. Geprüft wird er automatisch mit **ruff** (Konfiguration
-in `pyproject.toml`), lokal.
+in `pyproject.toml`), lokal und in der CI-Pipeline (`.github/workflows/ci.yml`).
 
 ## 1 Formatierung (PEP 8)
 
