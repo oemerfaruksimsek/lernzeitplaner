@@ -14,6 +14,7 @@ Datum (Standard: 2027-01-10).
 | AT-01.1 | AC-01.1 | us01_module_verwalten | `modul-neu "Software Engineering" --ects 5` | `module` zeigt `1 \| Software Engineering \| 5` |
 | AT-01.2 | AC-01.2 | us01_module_verwalten | `modul-neu "" --ects 5` | `Fehler: Name darf nicht leer sein.`, keine Module |
 | AT-01.3 | AC-01.3 | us01_module_verwalten | „SE“ zweimal anlegen | Fehler „existiert bereits“ |
+| AT-01.3b | AC-01.3 (Ergänzung) | us01_module_verwalten | „SE“, dann „se“ | Fehler „existiert bereits“ |
 | AT-01.4 | AC-01.4 | us01_module_verwalten | Modul mit Prüfung und Lernzeit löschen | keine Prüfungen, keine Module |
 | AT-02.1 | AC-02.1 | us02_pruefung_erfassen | `pruefung-neu 1 2027-02-10 --stunden 30` | `SE \| 2027-02-10 \| 31 \| 30.0 \| 1.0` |
 | AT-02.2 | AC-02.2 | us02_pruefung_erfassen | Datum 2027-01-09 (gestern) | Fehler „Vergangenheit“ |

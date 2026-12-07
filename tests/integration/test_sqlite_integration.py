@@ -10,6 +10,7 @@ from datetime import date
 from pathlib import Path
 
 from lernzeitplaner.bootstrap import create_services
+from lernzeitplaner.domain.errors import ConflictError
 from lernzeitplaner.domain.models import (
     Exam,
     Module,
@@ -69,6 +70,11 @@ class TestSqliteRepositories(RepositoryTestCase):
         )
         self.assertFalse(self.modules.delete(module.id))
 
+    def test_tc23_name_lookup_ignores_case(self):
+        """Regressionstest BUG-01: Fake und SQLite gleich."""
+        module = self.modules.add(Module("SE", 5))
+        self.assertEqual(self.modules.get_by_name("se"), module)
+
 
 class TestServicesWithDatabase(unittest.TestCase):
     def test_tc22_data_persists_between_runs(self):
@@ -84,6 +90,8 @@ class TestServicesWithDatabase(unittest.TestCase):
             self.assertEqual(
                 (progress.module_name, progress.done_hours), ("SE", 1.0)
             )
+            with self.assertRaises(ConflictError):
+                services.modules.create_module("se", 5)  # BUG-01
             services.database.close()
 
 
