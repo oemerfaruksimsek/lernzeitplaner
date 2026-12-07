@@ -33,7 +33,7 @@
 - [x] Eigene explorative Testsitzung durchgeführt und dabei **BUG-04** entdeckt (Absturz bei nicht vorhandenem Datenbankordner)
 - [x] Korrektur von BUG-04 auf meinem eigenen Rechner überprüft
 - [x] Projektdokumentation und Artefakte vor der Abgabe durchgearbeitet, um die Inhalte nachvollziehen und erklären zu können
-- [x] AT-08 (manueller Usability-Test mit einer Testperson): noch offen
+- [x] AT-08 (manueller Usability-Test mit einer Testperson): erledigt hat 6 min gedauert daher anleitung von lzp auf python umgeändert
 
 ## 4 Einschätzung
 
