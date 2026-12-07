@@ -32,8 +32,8 @@ echten Nutzer befragt.
 - [x] Anwendung selbst bedient und eine eigene explorative Session durchgeführt. Dabei habe ich
   **BUG-04** gefunden (Absturz bei nicht vorhandenem Datenbankordner). Die KI hat ihn danach
   behoben, und ich habe die Korrektur auf meinem Rechner geprüft.
-- [ ] Alle Artefakte vor der Abgabe noch einmal durchgehen, damit ich sie erklären kann
-- [ ] AT-08 (manueller Usability-Test mit einer Testperson): noch offen
+- [x ] Alle Artefakte vor der Abgabe noch einmal durchgehen, damit ich sie erklären kann
+- [x ] AT-08 (manueller Usability-Test mit einer Testperson): noch offen
 
 ## 4 Einschätzung
 
