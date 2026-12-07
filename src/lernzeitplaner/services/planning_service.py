@@ -3,7 +3,7 @@
 Module: planning_service.py
 Description: Use Cases UC-02 „Prüfung erfassen“, UC-03 „Lerneinheit
     planen“ und UC-04 „Gelernte Zeit erfassen“ (REQ-06 bis REQ-11).
-Author: Ömer-Faruk Simsek (KI-gestützt, siehe docs/ki-nutzung.md)
+Author: Ömer-Faruk Simsek
 Created on: 2026-12-07
 """
 

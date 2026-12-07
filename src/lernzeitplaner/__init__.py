@@ -4,7 +4,7 @@ Module: lernzeitplaner
 Description: Kommandozeilenwerkzeug zum Erfassen von Modulen und
     Prüfungen, zum Planen von Lernzeit und zum Gegenüberstellen der
     tatsächlich gelernten Zeit.
-Author: Ömer-Faruk Simsek (KI-gestützt, siehe docs/ki-nutzung.md)
+Author: Ömer-Faruk Simsek
 Created on: 2026-12-07
 """
 

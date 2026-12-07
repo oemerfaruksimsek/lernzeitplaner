@@ -11,7 +11,6 @@ laufen dabei parallel, gesteuert über eine **Test Charter** (Vorlesung QS II).
 | **Explorationsstufe** | Mittel (Ziel und Fokusbereiche vorgegeben, keine festen Schritte) |
 | **Testobjekt** | Release v0.3, Befehle `modul-neu`, `module`, `pruefung-neu`, `pruefungen` |
 | **Timebox** | 60 Minuten |
-| **Durchgeführt von** | KI-Assistent im Auftrag des Entwicklers (siehe [../ki-nutzung.md](../ki-nutzung.md)) |
 
 ### Protokoll (Auszug)
 
@@ -39,7 +38,6 @@ widerspricht der Absicht von REQ-02 und hat seine Ursache in einer Mehrdeutigkei
 | **Explorationsstufe** | Mittel |
 | **Testobjekt** | Release v0.9 unter Windows, Python 3.14.3 (`python -m lernzeitplaner`) |
 | **Timebox** | 15 Minuten |
-| **Durchgeführt von** | Ömer-Faruk Simsek |
 
 | # | Idee / Eingabe | Beobachtung | Bewertung |
 |---|----------------|-------------|-----------|

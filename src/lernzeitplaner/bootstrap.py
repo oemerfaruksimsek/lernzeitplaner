@@ -4,7 +4,7 @@ Module: bootstrap.py
 Description: Composition Root (ADR-04): einzige Stelle, an der die
     Services mit den konkreten SQLite-Repositories und der Systemuhr
     verbunden werden.
-Author: Ömer-Faruk Simsek (KI-gestützt, siehe docs/ki-nutzung.md)
+Author: Ömer-Faruk Simsek
 Created on: 2026-12-07
 """
 

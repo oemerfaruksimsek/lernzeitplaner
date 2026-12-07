@@ -12,7 +12,7 @@ Report** und wird hier mit Git und GitHub umgesetzt.
 | Code | `src/lernzeitplaner/**` |
 | Tests | `tests/**` inkl. `*.feature`, Testdokumentation `docs/testing/*.md` |
 | Umgebung und Build | `pyproject.toml` (Version, Linter-Regeln), `.github/workflows/ci.yml` |
-| Projektdokumente | `README.md`, `CHANGELOG.md`, `docs/traceability.md`, `docs/reflexion.md`, `docs/ki-nutzung.md` |
+| Projektdokumente | `README.md`, `CHANGELOG.md`, `docs/traceability.md`, `docs/reflexion.md` |
 
 **Keine CIs** (in `.gitignore`): generierte Dateien wie `__pycache__/`, Datenbankdateien `*.db`,
 Trace-Ausgaben `.trace/`. Die SVG-Diagramme werden aus den `.dot`-Quellen erzeugt, aber trotzdem
@@ -27,7 +27,7 @@ Jede Baseline ist ein Git-Tag mit GitHub-Release. Gewertet wird `v1.0`.
 | v0.2 | Architektur und Design (Woche 4–6) | Architektur, ADRs, Detailentwurf | #2 |
 | v0.3 | Implementierung (Woche 7) | lauffähige CLI, Unit- und Komponententests, Coding-Standard | #3 |
 | v0.9 | Qualitätssicherung (Woche 8–9) | Integrations-, System- und Akzeptanztests, Testentwurf, Review, Behebung BUG-01 | #4 |
-| v1.0 | Abgabe (Woche 13) | Traceability, KM-Doku, Reflexion, KI-Offenlegung | #5 |
+| v1.0 | Abgabe (Woche 13) | Traceability, KM-Doku, Reflexion | #5 |
 
 Versionsnummern folgen Semantic Versioning (`MAJOR.MINOR.PATCH`) und stehen auch in
 `pyproject.toml` und `lernzeitplaner.__version__`.

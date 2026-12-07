@@ -2,7 +2,7 @@
 
 Module: progress_service.py
 Description: Use Case UC-05 „Fortschritt auswerten“ (REQ-12, REQ-13).
-Author: Ömer-Faruk Simsek (KI-gestützt, siehe docs/ki-nutzung.md)
+Author: Ömer-Faruk Simsek
 Created on: 2026-12-07
 """
 

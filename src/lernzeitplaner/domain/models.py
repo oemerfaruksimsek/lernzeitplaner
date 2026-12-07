@@ -4,7 +4,7 @@ Module: models.py
 Description: Fachobjekte des Lernzeitplaners (logische Sicht). Regeln
     ohne Datumsbezug werden beim Erzeugen geprüft; Regeln, die das
     heutige Datum brauchen, prüfen die Services.
-Author: Ömer-Faruk Simsek (KI-gestützt, siehe docs/ki-nutzung.md)
+Author: Ömer-Faruk Simsek
 Created on: 2026-12-07
 """
 

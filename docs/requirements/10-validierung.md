@@ -9,7 +9,7 @@ perspektivenbasiertes (Vorlesung QS I). Diese Technik wurde hier verwendet.
 | Feld | Wert |
 |------|------|
 | Prüfgegenstand | `docs/requirements/` Stand v0.1 (Ziele, Epics, US, REQ-01 bis REQ-13, UC-01 bis UC-05, NFR-01 bis NFR-05) |
-| Art | Informelles Review (Selbstreview) mit Checkliste |
+| Art | Informelles Review mit Checkliste |
 | Dauer | 45 Minuten (Timebox) |
 
 ## Checkliste

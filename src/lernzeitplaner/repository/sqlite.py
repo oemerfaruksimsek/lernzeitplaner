@@ -3,7 +3,7 @@
 Module: sqlite.py
 Description: SQLite-Implementierung der Repository-Schnittstellen
     (ADR-02). Einzige Stelle im Projekt mit SQL (Information Hiding).
-Author: Ömer-Faruk Simsek (KI-gestützt, siehe docs/ki-nutzung.md)
+Author: Ömer-Faruk Simsek
 Created on: 2026-12-07
 """
 

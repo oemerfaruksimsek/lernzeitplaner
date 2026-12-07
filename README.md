@@ -55,7 +55,6 @@ ruff check . && ruff format --check .        # Coding-Standard prüfen
 | Evolution und Konfigurationsmanagement | [docs/konfigurationsmanagement.md](docs/konfigurationsmanagement.md), [CHANGELOG.md](CHANGELOG.md) |
 | Traceability-Matrix | [docs/traceability.md](docs/traceability.md) |
 | Reflexion | [docs/reflexion.md](docs/reflexion.md) |
-| KI-Nutzung | [docs/ki-nutzung.md](docs/ki-nutzung.md) |
 **Änderungsanforderung:** Laut Mitteilung von Prof. Petersen vom 01.12.2026 wurden keine
 Änderungsanforderungen gestellt. Sie sind auch nicht Teil der Bewertung. Deshalb gibt es keine
 `change-request.md`. Die Änderung einer Anforderung über alle Artefakte zeigt stattdessen BUG-01
