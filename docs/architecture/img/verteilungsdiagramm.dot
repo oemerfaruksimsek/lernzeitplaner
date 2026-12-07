@@ -1,0 +1,14 @@
+// UML-Verteilungsdiagramm. Rendern: dot -Tsvg verteilungsdiagramm.dot -o verteilungsdiagramm.svg
+digraph Verteilung {
+  rankdir=LR;
+  fontname="Helvetica"; node [fontname="Helvetica"]; edge [fontname="Helvetica", fontsize=10];
+  subgraph cluster_pc {
+    label="«device» Laptop der Studierenden\n(Windows / macOS / Linux)"; style=filled; fillcolor="#f4f4f4";
+    subgraph cluster_py {
+      label="«execution environment»\nPython ≥ 3.10"; style=filled; fillcolor="#eef3fb";
+      app [shape=note, label="«artifact»\nlernzeitplaner\n(Paket, Befehl lzp)"];
+    }
+    db [shape=note, label="«artifact»\n~/.lernzeitplaner.db\n(SQLite-Datei)"];
+  }
+  app -> db [label="lokaler Dateizugriff\n(sqlite3)", dir=both];
+}

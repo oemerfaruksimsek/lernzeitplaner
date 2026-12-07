@@ -1,0 +1,35 @@
+// UML-Komponentendiagramm. Rendern: dot -Tsvg komponentendiagramm.dot -o komponentendiagramm.svg
+// Lollipop (Kreis, durchgezogene Linie) = bereitgestellte Schnittstelle,
+// gestrichelter Pfeil auf den Kreis = benötigte Schnittstelle (Abhängigkeit).
+digraph Komponenten {
+  rankdir=LR; nodesep=0.7; ranksep=0.8; forcelabels=true;
+  fontname="Helvetica"; node [fontname="Helvetica"]; edge [fontname="Helvetica", fontsize=10];
+
+  node [shape=component, style=filled, fillcolor="#eef3fb"];
+  cli  [label="«component»\nCLI\n(cli.app)"];
+  svc  [label="«component»\nServices\n(services)"];
+  repo [label="«component»\nRepository\n(repository.sqlite)"];
+  boot [label="«component»\nBootstrap\n(bootstrap)"];
+  node [shape=cylinder, fillcolor="#fff7e0"];
+  db   [label="«artifact»\nlernzeitplaner.db"];
+
+  node [shape=circle, label="", width=0.2, fixedsize=true, style=filled, fillcolor=white, fontsize=11];
+  i_api [xlabel="Service-API"];
+  i_mr  [xlabel="ModuleRepository"];
+  i_er  [xlabel="ExamRepository"];
+  i_sr  [xlabel="SessionRepository"];
+
+  edge [style=dashed, arrowhead=vee];
+  cli -> i_api;
+  svc -> i_mr; svc -> i_er; svc -> i_sr;
+  edge [style=solid, arrowhead=none];
+  i_api -> svc;
+  i_mr -> repo; i_er -> repo; i_sr -> repo;
+  edge [style=solid, arrowhead=vee];
+  repo -> db [label="sqlite3"];
+
+  edge [style=dashed, arrowhead=vee];
+  cli -> boot [label="«use»"];
+  boot -> svc [label="«create»"];
+  boot -> repo [label="«create»"];
+}
