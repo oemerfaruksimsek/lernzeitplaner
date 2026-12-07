@@ -58,7 +58,7 @@ Ein Issue ist erledigt, wenn …
 
 ## 4 Audit
 - **Automatisiert:** Die CI-Pipeline prüft bei jedem Push und Pull Request Linter und alle Teststufen
-  auf drei Betriebssystemen.
+  unter Linux und Windows mit Python 3.10 und 3.13.
 - **Manuell:** Review der Anforderungen (v0.1), Code-Review mit Checkliste (v0.3), explorativer
   Test (v0.9), Abgabe-Checkliste der Aufgabenstellung (v1.0, siehe README).
 

@@ -43,4 +43,16 @@ Datum (Standard: 2027-01-10).
 | 3 | Sie erfasst eine Prüfung und eine gelernte Lerneinheit. | Erfolgsmeldungen |
 | 4 | Sie ruft `lzp auswertung` auf. Stoppuhr stoppen. | Tabelle, Gesamtzeit ≤ 5 min |
 
-> ✏️ **Durchführung eintragen:** Datum, Testperson (Initialen), gemessene Zeit, Beobachtungen.
+**Durchführung**
+
+| Feld | Ergebnis |
+|------|----------|
+| Datum | 07.12.2026 |
+| Testperson | G. S. (kannte das Projekt nicht) |
+| Umgebung | Rechner des Entwicklers, Windows, Python 3.14.3. Die Installation war bereits erfolgt, gemessen wurde nur die Bedienung. |
+| Gesamtzeit | **6 Minuten**, Ziel ≤ 5 Minuten → **nicht erfüllt** |
+| Hilfe nötig | ja, nach 2 Minuten: Hinweis „statt `lzp` muss `python -m lernzeitplaner` geschrieben werden“ |
+| Beobachtungen | Die Person ersetzte `lzp` durch `python` (`python modul-neu …`). Alle Befehle schlugen fehl, es wurde nichts gespeichert, und `auswertung` meldete „Noch keine Module angelegt“. Nach dem Hinweis mussten alle Schritte wiederholt werden. Der Windows-Hinweis stand im README erst unter der Anleitung und war zu missverständlich. |
+| Maßnahme | README überarbeitet (v1.0): Die Anleitung verwendet jetzt durchgehend `python -m lernzeitplaner`, mit Beispielausgabe der Tabelle und ausdrücklichem Hinweis, dass `python modul-neu …` nicht funktioniert. |
+| Nachtest | mit der überarbeiteten README noch nicht durchgeführt |
+
