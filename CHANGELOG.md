@@ -3,6 +3,13 @@
 Format nach [Keep a Changelog](https://keepachangelog.com/de/1.1.0/), Versionen nach
 [Semantic Versioning](https://semver.org/lang/de/).
 
+## [1.0.0] – Abgabe
+### Hinzugefügt
+- Traceability-Matrix (Pre-, Post- und Requirements-to-requirements-Traceability)
+- Dokumentation zu Evolution und Konfigurationsmanagement (CIs, Baselines, Branching, Definition of Done)
+- CI-Pipeline (GitHub Actions) und Pull-Request-Vorlage
+- Reflexion und Offenlegung der KI-Nutzung
+
 ## [0.9.0] – Qualitätssicherung
 ### Hinzugefügt
 - Integrationstests mit SQLite (TC-20 bis TC-23), Systemtests inkl. NFR (TC-30 bis TC-33)

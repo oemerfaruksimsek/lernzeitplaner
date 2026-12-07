@@ -52,3 +52,21 @@ ruff check . && ruff format --check .        # Coding-Standard prüfen
 | Detailentwurf | [docs/design/](docs/design/README.md) |
 | Implementierung (Coding-Standard) | [docs/implementation/coding-standard.md](docs/implementation/coding-standard.md), Code in [src/](src/) |
 | Tests | [docs/testing/](docs/testing/testkonzept.md), Code in [tests/](tests/) |
+| Evolution und Konfigurationsmanagement | [docs/konfigurationsmanagement.md](docs/konfigurationsmanagement.md), [CHANGELOG.md](CHANGELOG.md) |
+| Traceability-Matrix | [docs/traceability.md](docs/traceability.md) |
+| Reflexion | [docs/reflexion.md](docs/reflexion.md) |
+| KI-Nutzung | [docs/ki-nutzung.md](docs/ki-nutzung.md) |
+**Änderungsanforderung:** Laut Mitteilung von Prof. Petersen vom 01.12.2026 wurden keine
+Änderungsanforderungen gestellt. Sie sind auch nicht Teil der Bewertung. Deshalb gibt es keine
+`change-request.md`. Die Änderung einer Anforderung über alle Artefakte zeigt stattdessen BUG-01
+(REQ-02, siehe [docs/requirements/10-validierung.md](docs/requirements/10-validierung.md)).
+
+## Abgabe-Checkliste
+- [x] Alle Artefakte in der empfohlenen Struktur
+- [x] Jede Anforderung hat eine ID und ist bis zum Test verfolgbar
+- [x] Die Software startet mit den Schritten aus diesem README
+- [x] Alle automatisierten Tests laufen durch; bekannte Fehler sind als Issues dokumentiert (#7, #8)
+- [ ] Tags v0.1, v0.2, v0.3, v0.9 und v1.0 existieren
+- [x] Änderungsanforderung: entfällt (siehe oben)
+- [ ] reflexion.md und ki-nutzung.md in eigenen Worten fertiggestellt
+- [ ] Repository-Link in Moodle eingereicht

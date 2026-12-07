@@ -8,4 +8,4 @@ Author: Ömer-Faruk Simsek (KI-gestützt, siehe docs/ki-nutzung.md)
 Created on: 2026-12-07
 """
 
-__version__ = "0.9.0"
+__version__ = "1.0.0"
