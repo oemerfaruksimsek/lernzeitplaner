@@ -1,0 +1,22 @@
+// UML-Paketdiagramm (Entwicklungssicht). Rendern: dot -Tsvg paketdiagramm.dot -o paketdiagramm.svg
+digraph Pakete {
+  rankdir=TB; nodesep=0.6; ranksep=0.6;
+  fontname="Helvetica"; node [fontname="Helvetica", shape=tab, style=filled, fillcolor="#f4f4f4"];
+  edge [fontname="Helvetica", fontsize=10, style=dashed, arrowhead=vee];
+
+  cli        [label="cli\n«layer» Präsentation"];
+  bootstrap  [label="bootstrap\n«composition root»"];
+  services   [label="services\n«layer» Geschäftslogik"];
+  repository [label="repository\n«layer» Datenzugriff"];
+  domain     [label="domain\n«shared» Fachobjekte"];
+
+  cli -> bootstrap [label="«use»"];
+  cli -> services [label="«use»"];
+  bootstrap -> services [label="«use»"];
+  bootstrap -> repository [label="«use»"];
+  services -> repository [label="«use»\n(nur Schnittstellen)"];
+  cli -> domain [label="«use»"];
+  services -> domain [label="«use»"];
+  repository -> domain [label="«use»"];
+  {rank=same; services; }
+}
