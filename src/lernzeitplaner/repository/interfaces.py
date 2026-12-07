@@ -42,6 +42,8 @@ class ModuleRepository(ABC):
         """
         Sucht ein Modul anhand seines Namens.
 
+        Groß- und Kleinschreibung werden nicht unterschieden (REQ-02).
+
         Returns:
         - Das gefundene Modul oder None.
         """
