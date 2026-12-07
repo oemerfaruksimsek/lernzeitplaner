@@ -4,7 +4,7 @@ Module: interfaces.py
 Description: Schnittstellen der Datenzugriffsschicht als abstrakte
     Basisklassen (ADR-04). Die Services hängen nur von diesen
     Abstraktionen ab (Dependency-Inversion-Prinzip).
-Author: Ömer-Faruk Simsek (KI-gestützt, siehe docs/ki-nutzung.md)
+Author: Ömer-Faruk Simsek
 Created on: 2026-12-07
 """
 

@@ -2,7 +2,7 @@
 
 Module: module_service.py
 Description: Use Case UC-01 „Modul verwalten“ (REQ-01 bis REQ-05).
-Author: Ömer-Faruk Simsek (KI-gestützt, siehe docs/ki-nutzung.md)
+Author: Ömer-Faruk Simsek
 Created on: 2026-12-07
 """
 

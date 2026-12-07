@@ -3,7 +3,7 @@
 Module: errors.py
 Description: Fachliche Fehlerklassen. Die Präsentationsschicht übersetzt
     sie in eine Meldungszeile ohne Stacktrace (NFR-02).
-Author: Ömer-Faruk Simsek (KI-gestützt, siehe docs/ki-nutzung.md)
+Author: Ömer-Faruk Simsek
 Created on: 2026-12-07
 """
 

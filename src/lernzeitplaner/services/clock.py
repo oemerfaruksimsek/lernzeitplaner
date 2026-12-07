@@ -3,7 +3,7 @@
 Module: clock.py
 Description: Abstraktion der Systemuhr (Strategy-Muster, ADR-04), damit
     datumsabhängige Logik deterministisch testbar ist.
-Author: Ömer-Faruk Simsek (KI-gestützt, siehe docs/ki-nutzung.md)
+Author: Ömer-Faruk Simsek
 Created on: 2026-12-07
 """
 

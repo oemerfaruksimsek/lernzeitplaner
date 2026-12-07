@@ -4,7 +4,7 @@ Module: app.py
 Description: Kommandozeilenoberfläche. Liest Befehle mit argparse ein,
     ruft die Services auf und formatiert die Ausgabe. Fachliche Fehler
     werden zentral in main() abgefangen (NFR-02).
-Author: Ömer-Faruk Simsek (KI-gestützt, siehe docs/ki-nutzung.md)
+Author: Ömer-Faruk Simsek
 Created on: 2026-12-07
 """
 

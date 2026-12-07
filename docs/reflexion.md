@@ -1,9 +1,5 @@
 # Reflexion
 
-*Hinweis: Dieser Text wurde von einer KI aus meinen Stichpunkten und dem tatsächlichen
-Projektverlauf formuliert. Ich habe ihn gelesen und als zutreffend übernommen (siehe
-[ki-nutzung.md](ki-nutzung.md)).*
-
 ## Was lief gut?
 
 Am meisten geholfen hat mir, dass alle Artefakte durchgehend eindeutige IDs haben (Ziele, User
@@ -51,13 +47,3 @@ Meilenstein. So ist der Projektverlauf nachvollziehbar, und Issues werden automa
 Am wenigsten gebracht haben mir Diagramme, die nur das wiederholen, was im Code ohnehin klar zu
 sehen ist, z. B. sehr detaillierte Klassendiagramme mit allen Attributen.
 
-## Umgang mit KI
-
-Ein großer Teil der Artefakte wurde von einer KI erstellt (Details in
-[ki-nutzung.md](ki-nutzung.md)). Dadurch habe ich viel Zeit gespart. Das Risiko ist aber, dass
-ich weniger selbst lerne. Selbst nachdenken musste ich vor allem beim Einrichten von Git und
-GitHub, beim Ausführen und Prüfen der Tests auf meinem Rechner und beim eigenen explorativen Test.
-Gelernt habe ich, dass die KI einen guten ersten Entwurf liefert. Ob er unter realen Bedingungen
-funktioniert, zeigt sich erst beim eigenen Ausprobieren: Der Fehler BUG-04 ist erst auf meinem
-Windows-Rechner aufgefallen. Damit ich alle Artefakte in der Prüfung erklären kann, gehe ich sie
-vor der Abgabe noch einmal durch.

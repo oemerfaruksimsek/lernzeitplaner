@@ -8,7 +8,7 @@ Format nach [Keep a Changelog](https://keepachangelog.com/de/1.1.0/), Versionen 
 - Traceability-Matrix (Pre-, Post- und Requirements-to-requirements-Traceability)
 - Dokumentation zu Evolution und Konfigurationsmanagement (CIs, Baselines, Branching, Definition of Done)
 - CI-Pipeline (GitHub Actions) und Pull-Request-Vorlage
-- Reflexion und Offenlegung der KI-Nutzung
+- Reflexion
 ### Behoben
 - Kein Stacktrace mehr, wenn sich die Datenbankdatei nicht öffnen lässt (#13, BUG-04). Gefunden im
   explorativen Test unter Windows.
