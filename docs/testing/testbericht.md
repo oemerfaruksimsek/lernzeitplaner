@@ -3,7 +3,7 @@
 | Feld | Wert |
 |------|------|
 | Version | v1.0 |
-| Umgebung | lokal: Python 3.13, `unittest`, SQLite 3, Linux. Zusätzlich ist eine CI-Matrix konfiguriert (Python 3.10/3.13 × Ubuntu/Windows/macOS). ✏️ Ergebnis nach dem ersten Push im Actions-Tab prüfen und hier eintragen. |
+| Umgebung | Linux mit Python 3.13 sowie **Windows mit Python 3.14.3** (vom Entwickler ausgeführt: 32 Tests OK vor, 33 Tests OK nach BUG-04), `unittest`, SQLite 3. Zusätzlich ist eine CI-Matrix konfiguriert (Python 3.10/3.13 × Ubuntu/Windows/macOS). ✏️ Ergebnis nach dem ersten Push im Actions-Tab prüfen und hier eintragen. |
 | Befehl | `python -m unittest discover -s tests -t .` |
 
 ## 1 Ergebnisse je Teststufe
@@ -13,9 +13,9 @@
 | Unit (TC-01 – TC-05, TC-17) | 7 | 19 | 7 | 0 |
 | Komponente (TC-06 – TC-16) | 15 | 18 | 15 | 0 |
 | Integration (TC-20 – TC-23) | 4 | 4 | 4 | 0 |
-| System (TC-30 – TC-33) | 5 | 19 | 5 | 0 |
+| System (TC-30 – TC-34) | 6 | 20 | 6 | 0 |
 | Akzeptanz (AT-01 – AT-07) | 1 | 23 Szenarien | 1 | 0 |
-| **Summe** | **32** | | **32** | **0** |
+| **Summe** | **33** | | **33** | **0** |
 
 `subTest` führt z. B. jeden Grenzwert und jedes Gherkin-Szenario als eigenen Fall aus. Ein Fehler in
 einem Szenario lässt die übrigen weiterlaufen.
@@ -25,7 +25,7 @@ einem Szenario lässt die übrigen weiterlaufen.
 | NFR | Test | Ergebnis |
 |-----|------|----------|
 | NFR-01 (< 1 s bei 1 000 Einheiten) | TC-30 | ✅ gemessen etwa 0,001 s |
-| NFR-02a/b (Hilfe, eine Fehlerzeile) | TC-31, TC-32, TC-32b | ✅ |
+| NFR-02a/b (Hilfe, eine Fehlerzeile) | TC-31, TC-32, TC-32b, TC-34 | ✅ |
 | NFR-02c (Erstnutzer ≤ 5 min) | AT-08 (manuell) | ✏️ noch durchzuführen |
 | NFR-03 (kein Netzwerk) | TC-33 | ✅ |
 | NFR-04 (ruff, Docstrings, Testbarkeit) | ruff, Komponententests mit Test-Doubles | ✅ 0 Befunde |
@@ -44,6 +44,7 @@ für die Services bereits 100 %.
 | BUG-01 | #6 | Exploratives Testen | „SE“ und „se“ ließen sich als zwei Module anlegen. Ursache: mehrdeutige Anforderung REQ-02 (F-6) | mittel | **behoben** in v0.9 (Branch `bugfix/6-modulname-schreibweise`); Regressionstests TC-06b, TC-23, AT-01.3b |
 | BUG-02 | #7 | Exploratives Testen | Ein `\|` im Modulnamen verschiebt die Spalten der Tabellenausgabe. | gering | offen (bekannt) |
 | BUG-03 | #8 | Exploratives Testen | Lernziele unter 0,05 h werden als „0.0 h“ angezeigt (Rundung auf eine Nachkommastelle). | gering | offen (bekannt) |
+| BUG-04 | #9 | Exploratives Testen (Session 2, Windows) | Bei einem Datenbankpfad in einem nicht existierenden Ordner stürzt das Programm mit Stacktrace ab (verletzt NFR-02b). | mittel | **behoben** in v1.0; Regressionstest TC-34 |
 
 **Bewertung:** Keine offenen Fehler mit hoher oder mittlerer Schwere. BUG-02 und BUG-03 betreffen
 nur die Anzeige und werden für v1.0 akzeptiert.

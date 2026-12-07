@@ -22,3 +22,7 @@ class NotFoundError(LernzeitplanerError):
 
 class ConflictError(LernzeitplanerError):
     """Die Aktion widerspricht vorhandenen Daten (z. B. Duplikat)."""
+
+
+class StorageError(LernzeitplanerError):
+    """Die Datenbankdatei kann nicht geöffnet werden (BUG-04)."""

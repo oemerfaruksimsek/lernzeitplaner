@@ -12,6 +12,7 @@ from __future__ import annotations
 import sqlite3
 from datetime import date
 
+from lernzeitplaner.domain.errors import StorageError
 from lernzeitplaner.domain.models import (
     Exam,
     Module,
@@ -62,10 +63,22 @@ class Database:
     """
 
     def __init__(self, path: str = ":memory:") -> None:
-        """Öffnet bzw. erzeugt die Datenbank unter ``path``."""
-        self._connection = sqlite3.connect(path)
-        self._connection.execute("PRAGMA foreign_keys = ON")
-        self._connection.executescript(SCHEMA)
+        """
+        Öffnet bzw. erzeugt die Datenbank unter ``path``.
+
+        Raises:
+        - StorageError: Die Datei lässt sich nicht öffnen, z. B.
+          weil der Ordner nicht existiert (BUG-04).
+        """
+        try:
+            self._connection = sqlite3.connect(path)
+            self._connection.execute("PRAGMA foreign_keys = ON")
+            self._connection.executescript(SCHEMA)
+        except sqlite3.Error as error:
+            raise StorageError(
+                f"Datenbank „{path}“ kann nicht geöffnet werden "
+                f"({error}). Existiert der Ordner?"
+            ) from error
 
     @property
     def connection(self) -> sqlite3.Connection:

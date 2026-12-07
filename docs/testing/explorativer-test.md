@@ -31,8 +31,27 @@ Drei Auffälligkeiten wurden als Issues erfasst (siehe [testbericht.md](testberi
 widerspricht der Absicht von REQ-02 und hat seine Ursache in einer Mehrdeutigkeit der Anforderung
 (Befund F-6 in [../requirements/10-validierung.md](../requirements/10-validierung.md)).
 
-## Session 2 (eigene Durchführung)
+## Session 2
 
-> ✏️ Eine eigene Session mit neuer Charter durchführen und hier protokollieren, z. B.
-> „Datenbankpfad und Dateirechte untersuchen“ (`--db` auf einen nicht beschreibbaren Ordner,
-> nicht existierender Ordner, gleiche Datei aus zwei Terminals).
+| Feld | Inhalt |
+|------|--------|
+| **Charter (Mission)** | Grenzfälle bei Eingaben und beim Datenbankpfad untersuchen: lange Namen, negative Werte, nicht existierender Ordner |
+| **Explorationsstufe** | Mittel |
+| **Testobjekt** | Release v0.9 unter Windows, Python 3.14.3 (`python -m lernzeitplaner`) |
+| **Timebox** | 15 Minuten |
+| **Durchgeführt von** | Ömer-Faruk Simsek |
+
+| # | Idee / Eingabe | Beobachtung | Bewertung |
+|---|----------------|-------------|-----------|
+| 1 | `--db test.db modul-neu "Mathe" --ects 5` | Modul angelegt (ID 1) | ok |
+| 2 | sehr langer Modulname (50 Zeichen) | Wird angelegt. In `module` passt sich die Spaltenbreite an. | ok |
+| 3 | `lernen 1 -5` (negative Dauer) | `Fehler: Dauer muss zwischen 1 und 720 Minuten liegen.` | ok |
+| 4 | `--db C:\gibtsnicht\x.db module` (Ordner existiert nicht) | **Absturz mit Stacktrace** (`sqlite3.OperationalError: unable to open database file`) | **Failure → BUG-04**, verletzt NFR-02b |
+| 5 | `--db test.db module` | Tabelle mit beiden Modulen | ok |
+
+### Ergebnis
+BUG-04 wurde als Issue #9 erfasst und für v1.0 behoben: `Database` übersetzt Fehler beim Öffnen in
+einen `StorageError`, und `main()` fängt auch Fehler beim Erzeugen der Services ab. Ausgabe jetzt:
+`Fehler: Datenbank „…“ kann nicht geöffnet werden (…). Existiert der Ordner?`. Regressionstest:
+TC-34. In der Architekturbewertung (ATAM, QS-4) war genau dieser Fall als akzeptiertes Restrisiko
+notiert. Die Session hat gezeigt, dass er realistisch ist.

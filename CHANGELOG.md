@@ -9,6 +9,9 @@ Format nach [Keep a Changelog](https://keepachangelog.com/de/1.1.0/), Versionen 
 - Dokumentation zu Evolution und Konfigurationsmanagement (CIs, Baselines, Branching, Definition of Done)
 - CI-Pipeline (GitHub Actions) und Pull-Request-Vorlage
 - Reflexion und Offenlegung der KI-Nutzung
+### Behoben
+- Kein Stacktrace mehr, wenn sich die Datenbankdatei nicht öffnen lässt (#9, BUG-04). Gefunden im
+  explorativen Test unter Windows.
 
 ## [0.9.0] – Qualitätssicherung
 ### Hinzugefügt

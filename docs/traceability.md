@@ -46,7 +46,7 @@ Code-Pfade beziehen sich auf `src/lernzeitplaner/`, Tests auf `tests/`.
 | NFR | Szenario | Architekturentscheidung | Umsetzung | Nachweis |
 |-----|----------|-------------------------|-----------|----------|
 | NFR-01 Zeitverhalten | QS-5 | ADR-02 | SQL-`SUM`, Index `idx_session_module_kind` | TC-30 |
-| NFR-02 Usability | QS-4 | ADR-03, ADR-01 | `build_parser()` (Hilfe), `main()` (zentrale Fehlerbehandlung) | TC-31, TC-32, TC-32b, AT-08 |
+| NFR-02 Usability | QS-4 | ADR-03, ADR-01 | `build_parser()` (Hilfe), `main()` (zentrale Fehlerbehandlung), `Database` (`StorageError`) | TC-31, TC-32, TC-32b, TC-34, AT-08 |
 | NFR-03 Vertraulichkeit | QS-3 | ADR-02 | nur `sqlite3`, Pfad über `--db`/`LZP_DB` | TC-33 |
 | NFR-04 Wartbarkeit | QS-1, QS-2 | ADR-01, ADR-04 | ABCs in `repository/interfaces.py`, `services/clock.py`; ruff-Konfiguration | Komponententests mit Test-Doubles, ruff in CI |
 | NFR-05 Portabilität | QS-6 | ADR-02, ADR-03, ADR-05 | `dependencies = []` in `pyproject.toml` | CI-Matrix, README |

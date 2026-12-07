@@ -201,10 +201,12 @@ classDiagram
     class ValidationError
     class NotFoundError
     class ConflictError
+    class StorageError
     Exception <|-- LernzeitplanerError
     LernzeitplanerError <|-- ValidationError
     LernzeitplanerError <|-- NotFoundError
     LernzeitplanerError <|-- ConflictError
+    LernzeitplanerError <|-- StorageError
 ```
 
 Die CLI fängt ausschließlich `LernzeitplanerError` ab. Dank der Generalisierung genügt dafür ein
