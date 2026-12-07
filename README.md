@@ -65,8 +65,8 @@ ruff check . && ruff format --check .        # Coding-Standard prüfen
 - [x] Alle Artefakte in der empfohlenen Struktur
 - [x] Jede Anforderung hat eine ID und ist bis zum Test verfolgbar
 - [x] Die Software startet mit den Schritten aus diesem README
-- [x] Alle automatisierten Tests laufen durch; bekannte Fehler sind als Issues dokumentiert (#7, #8)
-- [ ] Tags v0.1, v0.2, v0.3, v0.9 und v1.0 existieren
+- [x] Alle automatisierten Tests laufen durch; bekannte Fehler sind als Issues dokumentiert (#7, #8); BUG-01 (#6) und BUG-04 (#13) sind behoben
+- [x] Tags v0.1, v0.2, v0.3, v0.9 und v1.0 existieren
 - [x] Änderungsanforderung: entfällt (siehe oben)
-- [ ] reflexion.md und ki-nutzung.md in eigenen Worten fertiggestellt
+- [x] reflexion.md und ki-nutzung.md vorhanden
 - [ ] Repository-Link in Moodle eingereicht

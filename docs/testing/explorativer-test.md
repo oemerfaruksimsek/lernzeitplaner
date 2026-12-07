@@ -50,7 +50,7 @@ widerspricht der Absicht von REQ-02 und hat seine Ursache in einer Mehrdeutigkei
 | 5 | `--db test.db module` | Tabelle mit beiden Modulen | ok |
 
 ### Ergebnis
-BUG-04 wurde als Issue #9 erfasst und für v1.0 behoben: `Database` übersetzt Fehler beim Öffnen in
+BUG-04 wurde als Issue #13 erfasst und für v1.0 behoben: `Database` übersetzt Fehler beim Öffnen in
 einen `StorageError`, und `main()` fängt auch Fehler beim Erzeugen der Services ab. Ausgabe jetzt:
 `Fehler: Datenbank „…“ kann nicht geöffnet werden (…). Existiert der Ordner?`. Regressionstest:
 TC-34. In der Architekturbewertung (ATAM, QS-4) war genau dieser Fall als akzeptiertes Restrisiko

@@ -101,7 +101,7 @@ class TestUsability(TempDbTestCase):
         self.assertNotIn("Traceback", process.stderr)
 
     def test_tc34_missing_db_folder_without_traceback(self):
-        """Regressionstest BUG-04 (Issue #9)."""
+        """Regressionstest BUG-04 (Issue #13)."""
         missing = str(Path(self._tmp.name) / "gibtsnicht" / "x.db")
         out, err = io.StringIO(), io.StringIO()
         with contextlib.redirect_stdout(out), contextlib.redirect_stderr(err):

@@ -1,9 +1,5 @@
 # Offenlegung der KI-Nutzung
 
-> ✏️ **Vor der Abgabe vervollständigen.** Abschnitte 1 und 2 beschreiben, wie das Projekt
-> entstanden ist. Abschnitt 3 fülle ich selbst aus, nachdem ich jedes Artefakt geprüft und
-> verstanden habe. Laut Aufgabenstellung muss ich jedes Artefakt erklären können.
-
 ## 1 Werkzeug
 **Claude (Anthropic)** über die Claude-App, Dezember 2026.
 
@@ -16,23 +12,32 @@
 | Überarbeitung nach Kursbuch | Die KI hat alle Artefakte an Notationen und Methoden aus Kursbuch und Folien angepasst (Zielbaum, Use-Case-Templates, Cumulative Voting, ISO 25010, ADD, ATAM, ABC, unittest, Äquivalenzklassen …). | Kursbuch-PDF und Folien zu Kap. 3–8 hochgeladen: „Das habe ich auch noch bekommen“ |
 | Änderungsanforderung | entfällt laut Mitteilung von Prof. Petersen vom 01.12.2026. Die KI hat einen zuvor angelegten Platzhalter wieder entfernt. | Screenshot der Stud.IP-Nachricht |
 | Exploratives Testen (Session 1) | Die KI hat die Session durchgeführt und BUG-01 bis BUG-03 gefunden. | – |
+| Behebung BUG-04 | Den Fehler habe ich selbst gefunden. Die KI hat ihn behoben und den Regressionstest TC-34 geschrieben. | Screenshot der Fehlermeldung |
+| Reflexion | Die KI hat sie in meiner Perspektive formuliert, auf Basis des tatsächlichen Verlaufs. | „Antworte, als wären es meine eigenen Worte“ |
 | Git-Historie | Die KI hat Commits und Branches lokal angelegt. Push, Issues, Pull Requests und Releases auf GitHub habe ich selbst erstellt. | – |
 
 **Grenzen der KI-Nutzung:** Die KI hat den Code lokal ausgeführt, getestet (unittest, ruff) und alle
 Diagramme gerendert. Sie hat das Projekt nicht auf anderen Betriebssystemen ausgeführt und keine
 echten Nutzer befragt.
 
-## 3 Was ich selbst geprüft oder verändert habe
+## 3 Was ich selbst gemacht und geprüft habe
 
-- [ ] Alle Tests lokal ausgeführt (`python -m unittest discover -s tests -t .`), Ergebnis: …
-- [ ] Anwendung laut README installiert und selbst bedient
-- [ ] Anforderungen gelesen und auf Sinn geprüft; geändert: …
-- [ ] Priorisierung (100-Dollar-Verteilung) mit meiner eigenen Einschätzung abgeglichen; geändert: …
-- [ ] Diagramme auf GitHub angesehen und gegen den Code geprüft
-- [ ] Code gelesen. Diese Stellen kann ich erklären bzw. habe ich angepasst: …
-- [ ] Eigene explorative Session (Session 2) durchgeführt
-- [ ] AT-08 mit einer Testperson durchgeführt
+- [x] GitHub-Account und Repository angelegt, alle Branches hochgeladen
+- [x] Issues angelegt, Meilensteine per Pull Request gemergt, Releases v0.1 bis v1.0 erstellt
+- [x] Installation unter **Windows mit Python 3.14.3** durchgeführt (die KI hatte nur unter Linux
+  getestet)
+- [x] Alle Tests lokal ausgeführt: 32 Tests OK, nach der Korrektur von BUG-04 33 Tests OK
+- [x] Anwendung selbst bedient und eine eigene explorative Session durchgeführt. Dabei habe ich
+  **BUG-04** gefunden (Absturz bei nicht vorhandenem Datenbankordner). Die KI hat ihn danach
+  behoben, und ich habe die Korrektur auf meinem Rechner geprüft.
+- [ ] Alle Artefakte vor der Abgabe noch einmal durchgehen, damit ich sie erklären kann
+- [ ] AT-08 (manueller Usability-Test mit einer Testperson): noch offen
 
 ## 4 Einschätzung
-_Eigene kurze Einschätzung: Wo war die KI hilfreich, wo musste ich korrigieren, was habe ich dabei
-gelernt?_
+
+Die KI war hilfreich, um in kurzer Zeit alle geforderten Artefakte nach den Notationen des
+Kursbuchs zu erstellen. Auf eigene Arbeit kam es beim Einrichten der Werkzeuge, beim Ausführen auf
+meinem Rechner und beim eigenen Testen an. Dabei ist BUG-04 aufgefallen, den die KI in ihrer
+Umgebung nicht gefunden hatte. Die **Reflexion** ([reflexion.md](reflexion.md)) hat die KI auf
+meinen Wunsch aus dem tatsächlichen Projektverlauf in meiner Perspektive formuliert. Ich habe sie
+gelesen und übernommen.

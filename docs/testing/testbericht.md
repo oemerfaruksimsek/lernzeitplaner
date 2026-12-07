@@ -44,7 +44,7 @@ für die Services bereits 100 %.
 | BUG-01 | #6 | Exploratives Testen | „SE“ und „se“ ließen sich als zwei Module anlegen. Ursache: mehrdeutige Anforderung REQ-02 (F-6) | mittel | **behoben** in v0.9 (Branch `bugfix/6-modulname-schreibweise`); Regressionstests TC-06b, TC-23, AT-01.3b |
 | BUG-02 | #7 | Exploratives Testen | Ein `\|` im Modulnamen verschiebt die Spalten der Tabellenausgabe. | gering | offen (bekannt) |
 | BUG-03 | #8 | Exploratives Testen | Lernziele unter 0,05 h werden als „0.0 h“ angezeigt (Rundung auf eine Nachkommastelle). | gering | offen (bekannt) |
-| BUG-04 | #9 | Exploratives Testen (Session 2, Windows) | Bei einem Datenbankpfad in einem nicht existierenden Ordner stürzt das Programm mit Stacktrace ab (verletzt NFR-02b). | mittel | **behoben** in v1.0; Regressionstest TC-34 |
+| BUG-04 | #13 | Exploratives Testen (Session 2, Windows) | Bei einem Datenbankpfad in einem nicht existierenden Ordner stürzt das Programm mit Stacktrace ab (verletzt NFR-02b). | mittel | **behoben** in v1.0; Regressionstest TC-34 |
 
 **Bewertung:** Keine offenen Fehler mit hoher oder mittlerer Schwere. BUG-02 und BUG-03 betreffen
 nur die Anzeige und werden für v1.0 akzeptiert.
