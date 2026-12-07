@@ -1,0 +1,37 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "lernzeitplaner"
+version = "0.3.0"
+description = "Prüfungen und Module erfassen, Lernzeit planen und auswerten."
+requires-python = ">=3.10"
+dependencies = []
+
+[project.optional-dependencies]
+dev = ["ruff>=0.4"]
+
+[project.scripts]
+lzp = "lernzeitplaner.cli.app:main"
+
+# Coding-Standard: PEP 8 (79 Zeichen Code, 72 Zeichen Docstrings/Kommentare)
+# und PEP 257 (Docstrings). Siehe docs/implementation/coding-standard.md
+[tool.ruff]
+line-length = 79
+target-version = "py310"
+src = ["src", "tests"]
+extend-exclude = ["docs"]  # Code-Beispiele in Markdown nicht formatieren
+
+[tool.ruff.lint]
+select = ["E", "W", "F", "I", "N", "B", "UP", "D", "SIM"]
+ignore = ["D401"]  # Imperativ-Regel passt nicht zu deutschen Docstrings
+
+[tool.ruff.lint.pycodestyle]
+max-doc-length = 72
+
+[tool.ruff.lint.pydocstyle]
+convention = "pep257"
+
+[tool.ruff.lint.per-file-ignores]
+"tests/**" = ["D"]
