@@ -1,4 +1,4 @@
-# Offenlegung der KI-Nutzung
+# Anhang: Offenlegung der KI-Nutzung
 
 ## 1 Werkzeug
 **Claude (Anthropic)** über die Claude-App, Dezember 2026.
@@ -40,7 +40,7 @@ echten Nutzer befragt.
 Die KI war hilfreich, um in kurzer Zeit alle geforderten Artefakte nach den Notationen des
 Kursbuchs zu erstellen. Auf eigene Arbeit kam es beim Einrichten der Werkzeuge, beim Ausführen auf
 meinem Rechner und beim eigenen Testen an. Dabei ist BUG-04 aufgefallen, den die KI in ihrer
-Umgebung nicht gefunden hatte. Die **Reflexion** ([reflexion.md](reflexion.md)) hat die KI auf
+Umgebung nicht gefunden hatte. Die **Reflexion** ([reflexion.md](../reflexion.md)) hat die KI auf
 meinen Wunsch aus dem tatsächlichen Projektverlauf in meiner Perspektive formuliert. Ich habe sie
 gelesen und übernommen.
 
