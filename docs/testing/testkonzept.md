@@ -6,7 +6,7 @@ Nach Kursbuch Kap. 8.4. Alle automatisierten Tests verwenden `unittest` aus der 
 
 | Stufe | Ordner | Testobjekt | Abhängigkeiten | IDs |
 |-------|--------|-----------|----------------|-----|
-| Unit | `tests/unit/` | einzelne Klassen der Domäne und Uhr | keine | TC-01 – TC-05, TC-17, TC-17b, TC-18 |
+| Unit | `tests/unit/` | einzelne Klassen der Domäne und Uhr | keine | TC-01 – TC-05, TC-17, TC-17b, TC-18, TC-19 |
 | Komponente | `tests/component/` | jeder Service als Ganzes, inklusive Domänenklassen | **Test-Doubles** statt Datenbank (`tests/doubles.py`), `FixedClock` | TC-06 – TC-16 |
 | Integration | `tests/integration/` | Schnittstelle Services ↔ SQLite-Repositories | echte SQLite-Datenbank (In-Memory bzw. temporäre Datei) | TC-20 – TC-23 |
 | System | `tests/system/` | das ganze System über die CLI (`main()` bzw. eigener Prozess), inklusive NFR | temporäre Datenbankdatei | TC-30 – TC-34 |

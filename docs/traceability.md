@@ -30,7 +30,7 @@ Code-Pfade beziehen sich auf `src/lernzeitplaner/`, Tests auf `tests/`.
 | REQ-01 Modul anlegen | ADR-01; `Module` «entity», `ModuleService` | `domain/models.py::Module`, `services/module_service.py::create_module`, `repository/sqlite.py::SqliteModuleRepository.add`, `cli/app.py::cmd_module_new` | TC-01, TC-20, AT-01.1 |
 | REQ-02 Name leer/doppelt | Tabelle `module` (UNIQUE COLLATE NOCASE) | `Module.__post_init__`, `ModuleService.create_module`, `SqliteModuleRepository.get_by_name` | TC-01, TC-06, TC-06b, TC-23, AT-01.2, AT-01.3, AT-01.3b |
 | REQ-03 ECTS 1–30 | Konstanten `MIN_ECTS`/`MAX_ECTS` | `Module.__post_init__` | TC-02 |
-| REQ-04 Module auflisten | `ModuleRepository.list_all` | `ModuleService.list_modules`, `cli/app.py::cmd_module_list` | TC-07, AT-01.1 |
+| REQ-04 Module auflisten | `ModuleRepository.list_all` | `ModuleService.list_modules`, `cli/app.py::cmd_module_list` | TC-07, TC-19, AT-01.1 |
 | REQ-05 Modul löschen inkl. Daten | `ON DELETE CASCADE` (Datenmodell) | `ModuleService.delete_module`, `SqliteModuleRepository.delete`, `cmd_module_delete` | TC-07, TC-21, AT-01.4 |
 | REQ-06 Prüfung erfassen | `Exam` «entity», `PlanningService`, Tabelle `exam` | `PlanningService.add_exam`, `SqliteExamRepository`, `cmd_exam_new` | TC-08, TC-20, AT-02.1 |
 | REQ-07 Prüfung ablehnen | `Clock` (ADR-04), `exam.module_id UNIQUE` | `Exam.__post_init__`, `PlanningService.add_exam` | TC-04, TC-08, TC-09, TC-10, AT-02.2 – AT-02.5 |

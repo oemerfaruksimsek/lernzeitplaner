@@ -28,6 +28,8 @@ from lernzeitplaner.services.clock import Clock
 DEFAULT_DB_PATH = str(Path.home() / ".lernzeitplaner.db")
 EMPTY_VALUE = "–"
 TINY_HOURS_LABEL = "<0.1"  # BUG-03: statt irreführendem "0.0"
+COLUMN_SEPARATOR = "|"
+SEPARATOR_REPLACEMENT = "¦"  # BUG-02: Trenner in Zellen ersetzen
 EXIT_OK = 0
 EXIT_DOMAIN_ERROR = 1
 
@@ -63,7 +65,20 @@ def format_hours(hours: float | None) -> str:
 
 
 def print_table(header: Sequence[str], rows: list[Sequence[str]]) -> None:
-    """Gibt eine Tabelle mit ``|`` als Spaltentrenner aus."""
+    """
+    Gibt eine Tabelle mit ``|`` als Spaltentrenner aus.
+
+    Ein ``|`` in einer Zelle (z. B. im Modulnamen) wird durch ``¦``
+    ersetzt, damit die Spalten nicht verrutschen (BUG-02).
+    """
+    header = [
+        cell.replace(COLUMN_SEPARATOR, SEPARATOR_REPLACEMENT)
+        for cell in header
+    ]
+    rows = [
+        [cell.replace(COLUMN_SEPARATOR, SEPARATOR_REPLACEMENT) for cell in row]
+        for row in rows
+    ]
     widths = [
         max(len(row[i]) for row in [header, *rows]) for i in range(len(header))
     ]
@@ -71,7 +86,7 @@ def print_table(header: Sequence[str], rows: list[Sequence[str]]) -> None:
         cells = (
             cell.ljust(width) for cell, width in zip(row, widths, strict=True)
         )
-        print(" | ".join(cells).rstrip())
+        print(f" {COLUMN_SEPARATOR} ".join(cells).rstrip())
 
 
 # --- Befehle (je Use Case eine Funktion) ---

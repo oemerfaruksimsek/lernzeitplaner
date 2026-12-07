@@ -24,6 +24,3 @@
 | Aufgabenstellung „Software Engineering Projektaufgabe WS 2026/27“ | Dokument SH-03 | Randbedingungen C-01 bis C-04 |
 | Themenvorschlag 12 „Lernzeitplaner“ der Aufgabenstellung | Dokument SH-03 | Funktionsumfang: Prüfungen und Module erfassen, Lernzeit planen, Ist-Zeit gegenüberstellen |
 | DSGVO (Datensparsamkeit) | Gesetz | NFR-03 |
-
-> ✏️ Wurden Kommiliton:innen befragt (Interview) oder hat jemand das Werkzeug ausprobiert, wird es
-> hier als zusätzliche Quelle ergänzt.

@@ -31,6 +31,10 @@ lzp auswertung                                  # 5. Soll-Ist-Vergleich ansehen
 | `lzp modul-loeschen <id>` | Modul samt Prüfung und Lerneinheiten löschen |
 | `lzp <befehl> --help` | Hilfe zu jedem Befehl |
 
+**Windows:** Wird der Befehl `lzp` nach der Installation nicht gefunden (Ordner `Scripts` fehlt im
+PATH), funktioniert jeder Befehl auch als `python -m lernzeitplaner …`, z. B.
+`python -m lernzeitplaner auswertung`.
+
 Die Daten liegen lokal in `~/.lernzeitplaner.db`. Einen anderen Speicherort legen `--db pfad.db` oder
 die Umgebungsvariable `LZP_DB` fest. Ohne Installation funktioniert auch
 `PYTHONPATH=src python -m lernzeitplaner …`.
@@ -64,8 +68,8 @@ ruff check . && ruff format --check .        # Coding-Standard prüfen
 - [x] Alle Artefakte in der empfohlenen Struktur
 - [x] Jede Anforderung hat eine ID und ist bis zum Test verfolgbar
 - [x] Die Software startet mit den Schritten aus diesem README
-- [x] Alle automatisierten Tests laufen durch; bekannte Fehler sind als Issues dokumentiert (#7); BUG-01 (#6), BUG-03 (#8) und BUG-04 (#13) sind behoben
+- [x] Alle automatisierten Tests laufen durch; alle gefundenen Fehler sind als Issues dokumentiert und behoben (#6, #7, #8, #13)
 - [x] Tags v0.1, v0.2, v0.3, v0.9 und v1.0 existieren
 - [x] Änderungsanforderung: entfällt (siehe oben)
-- [x] reflexion.md und ki-nutzung.md vorhanden
+- [x] reflexion.md und ki-nutzung.md vorhanden (`docs/anhang/ki-nutzung.md`)
 - [ ] Repository-Link in Moodle eingereicht
