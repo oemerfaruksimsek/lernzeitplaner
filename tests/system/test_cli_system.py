@@ -100,6 +100,16 @@ class TestUsability(TempDbTestCase):
         )
         self.assertNotIn("Traceback", process.stderr)
 
+    def test_tc34_missing_db_folder_without_traceback(self):
+        """Regressionstest BUG-04 (Issue #13)."""
+        missing = str(Path(self._tmp.name) / "gibtsnicht" / "x.db")
+        out, err = io.StringIO(), io.StringIO()
+        with contextlib.redirect_stdout(out), contextlib.redirect_stderr(err):
+            code = main(["--db", missing, "module"], clock=FixedClock())
+        self.assertEqual(code, 1)
+        self.assertTrue(err.getvalue().startswith("Fehler: Datenbank"))
+        self.assertEqual(len(err.getvalue().strip().splitlines()), 1)
+
     def test_tc32b_invalid_date_format(self):
         self.run_cli("modul-neu", "SE", "--ects", "5")
         code, _, err = self.run_cli("planen", "1", "20.01.2027", "60")

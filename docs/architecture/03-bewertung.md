@@ -29,7 +29,7 @@ Entscheidung wird als **Sensitivitätspunkt**, **Trade-off**, **Risiko** oder **
 |-----------|-----------------------------------------------|
 | Sensitivität | Nur Fehler vom Typ `LernzeitplanerError` werden in Meldungen übersetzt. |
 | Trade-off | Bewusst kein `except Exception`: Programmierfehler sollen sichtbar bleiben statt verschluckt zu werden (Analysierbarkeit vs. Bedienkomfort). |
-| Risiko | Unerwartete Ausnahmen (z. B. eine nicht beschreibbare Datei) zeigen einen Stacktrace. Als Restrisiko akzeptiert. |
+| Risiko | Unerwartete Ausnahmen (z. B. eine nicht beschreibbare Datei) zeigen einen Stacktrace. Als Restrisiko akzeptiert. *Nachtrag v1.0:* Das Risiko ist im explorativen Test eingetreten (BUG-04). Fehler beim Öffnen der Datenbank werden jetzt als `StorageError` gemeldet. |
 | Non-Risk | argparse meldet Typfehler (z. B. Buchstaben statt Zahl) selbst ohne Stacktrace. |
 
 ## Szenario QS-5 (M,N): Antwortzeit < 1 s bei 1 000 Einheiten

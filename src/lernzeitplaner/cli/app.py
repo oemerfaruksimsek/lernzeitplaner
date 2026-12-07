@@ -280,7 +280,11 @@ def main(argv: Sequence[str] | None = None, clock: Clock | None = None) -> int:
     - Exit-Code: 0 bei Erfolg, 1 bei fachlichem Fehler.
     """
     args = build_parser().parse_args(argv)
-    services = create_services(args.db, clock)
+    try:
+        services = create_services(args.db, clock)
+    except LernzeitplanerError as error:
+        print(f"Fehler: {error}", file=sys.stderr)
+        return EXIT_DOMAIN_ERROR
     try:
         args.handler(services, args)
     except LernzeitplanerError as error:

@@ -9,7 +9,7 @@ Nach Kursbuch Kap. 8.4. Alle automatisierten Tests verwenden `unittest` aus der 
 | Unit | `tests/unit/` | einzelne Klassen der Domäne und Uhr | keine | TC-01 – TC-05, TC-17, TC-17b |
 | Komponente | `tests/component/` | jeder Service als Ganzes, inklusive Domänenklassen | **Test-Doubles** statt Datenbank (`tests/doubles.py`), `FixedClock` | TC-06 – TC-16 |
 | Integration | `tests/integration/` | Schnittstelle Services ↔ SQLite-Repositories | echte SQLite-Datenbank (In-Memory bzw. temporäre Datei) | TC-20 – TC-23 |
-| System | `tests/system/` | das ganze System über die CLI (`main()` bzw. eigener Prozess), inklusive NFR | temporäre Datenbankdatei | TC-30 – TC-33 |
+| System | `tests/system/` | das ganze System über die CLI (`main()` bzw. eigener Prozess), inklusive NFR | temporäre Datenbankdatei | TC-30 – TC-34 |
 | Akzeptanz | `tests/acceptance/features/*.feature` | Akzeptanzkriterien der User Stories als Gherkin-Szenarien | temporäre Datenbankdatei, `FixedClock` | AT-01 – AT-07 (automatisiert), AT-08 (manuell) |
 
 ## 2 Testfallentwurf
@@ -37,7 +37,8 @@ python -m unittest discover -s tests -t .            # alle Stufen
 python -m unittest discover -s tests/component -t .  # nur eine Stufe
 ```
 
-Ohne Installation vorher `PYTHONPATH=src` setzen.
+Ohne Installation vorher `PYTHONPATH=src` setzen. Die CI-Pipeline führt bei jedem Push und Pull
+Request Linter und alle Tests aus.
 
 ## 5 Ende- und Abbruchkriterien
 - **Ende:** Alle automatisierten Tests sind grün, `ruff` meldet 0 Befunde, die Anweisungsüberdeckung
