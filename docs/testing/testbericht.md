@@ -1,0 +1,57 @@
+# Testbericht
+
+| Feld | Wert |
+|------|------|
+| Version | v0.9 |
+| Umgebung | lokal: Python 3.13, `unittest`, SQLite 3, Linux. |
+| Befehl | `python -m unittest discover -s tests -t .` |
+
+## 1 Ergebnisse je Teststufe
+
+| Stufe | Testmethoden | Testfälle (inkl. subTests) | bestanden | fehlgeschlagen |
+|-------|--------------|----------------------------|-----------|----------------|
+| Unit (TC-01 – TC-05, TC-17) | 7 | 19 | 7 | 0 |
+| Komponente (TC-06 – TC-16) | 15 | 18 | 15 | 0 |
+| Integration (TC-20 – TC-23) | 4 | 4 | 4 | 0 |
+| System (TC-30 – TC-33) | 5 | 19 | 5 | 0 |
+| Akzeptanz (AT-01 – AT-07) | 1 | 23 Szenarien | 1 | 0 |
+| **Summe** | **32** | | **32** | **0** |
+
+`subTest` führt z. B. jeden Grenzwert und jedes Gherkin-Szenario als eigenen Fall aus. Ein Fehler in
+einem Szenario lässt die übrigen weiterlaufen.
+
+**Nichtfunktionale Anforderungen**
+
+| NFR | Test | Ergebnis |
+|-----|------|----------|
+| NFR-01 (< 1 s bei 1 000 Einheiten) | TC-30 | ✅ gemessen etwa 0,001 s |
+| NFR-02a/b (Hilfe, eine Fehlerzeile) | TC-31, TC-32, TC-32b | ✅ |
+| NFR-02c (Erstnutzer ≤ 5 min) | AT-08 (manuell) | ✏️ noch durchzuführen |
+| NFR-03 (kein Netzwerk) | TC-33 | ✅ |
+| NFR-04 (ruff, Docstrings, Testbarkeit) | ruff, Komponententests mit Test-Doubles | ✅ 0 Befunde |
+| NFR-05 (nur Standardbibliothek) | `dependencies = []` | ✅ lokal |
+
+## 2 Überdeckung
+Anweisungsüberdeckung **100 %** in allen Modulen von `src/lernzeitplaner`, gemessen mit `trace` aus
+der Standardbibliothek (Details und Zweigüberdeckung:
+[testfallentwurf-whitebox.md](testfallentwurf-whitebox.md)). Allein die Komponententests erreichen
+für die Services bereits 100 %.
+
+## 3 Gefundene Fehler
+
+| ID | Issue | Gefunden durch | Beschreibung | Schwere | Status |
+|----|-------|----------------|--------------|---------|--------|
+| BUG-01 | #6 | Exploratives Testen | „SE“ und „se“ ließen sich als zwei Module anlegen. Ursache: mehrdeutige Anforderung REQ-02 (F-6) | mittel | **behoben** in v0.9 (Branch `bugfix/6-modulname-schreibweise`); Regressionstests TC-06b, TC-23, AT-01.3b |
+| BUG-02 | #7 | Exploratives Testen | Ein `\|` im Modulnamen verschiebt die Spalten der Tabellenausgabe. | gering | offen (bekannt) |
+| BUG-03 | #8 | Exploratives Testen | Lernziele unter 0,05 h werden als „0.0 h“ angezeigt (Rundung auf eine Nachkommastelle). | gering | offen (bekannt) |
+
+**Bewertung:** Keine offenen Fehler mit hoher oder mittlerer Schwere. BUG-02 und BUG-03 betreffen
+nur die Anzeige und werden für v1.0 akzeptiert.
+
+## 4 Erkenntnisse
+- Die Komponententests mit Test-Doubles haben BUG-01 **nicht** gefunden. Das Fake spiegelte genau die
+  fehlerhafte Annahme (Vergleich mit Schreibweise) wider. Das ist das in der Architekturbewertung
+  genannte Risiko „Fakes weichen vom echten Verhalten ab“. Seitdem prüft TC-23 dieselbe Regel
+  zusätzlich gegen SQLite.
+- Grenzwerttests (480/481 Minuten, heute/morgen) haben keine Fehler gefunden. Sie sichern aber genau
+  die Stellen ab, an denen ein `>=` statt `>` am wahrscheinlichsten wäre.

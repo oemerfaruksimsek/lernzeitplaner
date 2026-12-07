@@ -66,7 +66,7 @@ Vor dem Release v0.3 wurde der Code anhand der Smell-Liste der Vorlesung geprüf
 | Large Class / Divergent Change | keine: drei kleine Services mit je einem Zweck | – |
 | Speculative Generality | `FixedClock` gehört nur in die Tests. | nach `tests/doubles.py` verschoben |
 | Data Class | Die Domänenklassen sind überwiegend Daten, enthalten aber ihre Validierung bzw. abgeleitete Werte (`fulfillment_percent`). | akzeptiert |
-| Dead Code | keine ungenutzten Funktionen gefunden (ruff `F`); Messung der Überdeckung folgt mit v0.9 | – |
+| Dead Code | Anweisungsüberdeckung 100 % (siehe Testbericht), also kein unerreichter Code | – |
 
 ## 6 Werkzeuge
 
