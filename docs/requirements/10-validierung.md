@@ -34,3 +34,19 @@ perspektivenbasiertes (Vorlesung QS I). Diese Technik wurde hier verwendet.
 | F-5 | „Das System soll leicht bedienbar sein.“ | **Unterspezifiziert** (nicht prüfbar) | Verfeinert zu NFR-02 (a)–(c) mit messbaren Kriterien |
 
 Alle Befunde sind in der Version v0.1 der Anforderungen eingearbeitet.
+
+
+## Nachtrag v0.9 – im Review übersehene Mehrdeutigkeit (BUG-01)
+
+Beim explorativen Test ([../testing/explorativer-test.md](../testing/explorativer-test.md)) fiel auf,
+dass sich „SE“ und „se“ als zwei Module anlegen ließen (Issue #6). Die **Ursache (Error)** war eine
+Mehrdeutigkeit in REQ-02, die das Review nicht gefunden hatte:
+
+| ID | Fundstelle | Art | Korrektur |
+|----|------------|-----|-----------|
+| F-6 | REQ-02: „… bereits ein Modul mit diesem Namen existiert …“ | **Extensionsmenge:** Gehören „SE“, „se“ und „ SE “ zu „diesem Namen“? | REQ-02 präzisiert („ohne Unterscheidung von Groß-/Kleinschreibung“), AC-01.3 ergänzt, Regressionstests TC-06b, TC-23 und AT-01.3b |
+
+**Lehre:** Bei Eindeutigkeitsregeln für Namen gehört die Frage nach der Gleichheit (Groß- und
+Kleinschreibung, Leerzeichen) in die Checkliste. Die Kette *Error* (mehrdeutige Anforderung) →
+*Defect* (Vergleich im Code berücksichtigt die Schreibweise) → *Failure* (doppeltes Modul) zeigt,
+warum Fehler in den Anforderungen später teurer werden.
