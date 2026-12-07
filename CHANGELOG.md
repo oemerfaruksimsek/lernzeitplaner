@@ -9,6 +9,9 @@ Format nach [Keep a Changelog](https://keepachangelog.com/de/1.1.0/), Versionen 
 - Dokumentation zu Evolution und Konfigurationsmanagement (CIs, Baselines, Branching, Definition of Done)
 - CI-Pipeline (GitHub Actions) und Pull-Request-Vorlage
 - Reflexion
+### Geändert
+- README: Anleitung durchgehend mit `python -m lernzeitplaner` (Befund aus AT-08)
+- CI ohne macOS, weil GitHub keine Runner bereitstellte; Actions aktualisiert
 ### Behoben
 - Ein `|` im Modulnamen verschiebt die Tabellenausgabe nicht mehr (#7, BUG-02).
 - Sehr kleine Lernziele werden als „<0.1“ statt „0.0“ angezeigt (#8, BUG-03).

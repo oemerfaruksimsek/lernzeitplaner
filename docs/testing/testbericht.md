@@ -3,7 +3,7 @@
 | Feld | Wert |
 |------|------|
 | Version | v1.0 |
-| Umgebung | Linux mit Python 3.13 sowie **Windows mit Python 3.14.3** (vom Entwickler ausgeführt: 32 Tests OK vor, 33 Tests OK nach BUG-04), `unittest`, SQLite 3. Zusätzlich ist eine CI-Matrix konfiguriert (Python 3.10/3.13 × Ubuntu/Windows/macOS). ✏️ Ergebnis nach dem ersten Push im Actions-Tab prüfen und hier eintragen. |
+| Umgebung | Linux mit Python 3.13 sowie **Windows mit Python 3.14.3** (vom Entwickler ausgeführt: 32 Tests OK vor, 33 Tests OK nach BUG-04), `unittest`, SQLite 3. **CI (GitHub Actions):** Ubuntu und Windows mit Python 3.10 und 3.13, alle Jobs grün. macOS war ebenfalls vorgesehen, GitHub stellte aber keinen macOS-Runner bereit („job was not acquired by Runner“). macOS wurde deshalb aus der Matrix genommen und ist nicht automatisiert geprüft. |
 | Befehl | `python -m unittest discover -s tests -t .` |
 
 ## 1 Ergebnisse je Teststufe
@@ -26,10 +26,10 @@ einem Szenario lässt die übrigen weiterlaufen.
 |-----|------|----------|
 | NFR-01 (< 1 s bei 1 000 Einheiten) | TC-30 | ✅ gemessen etwa 0,001 s |
 | NFR-02a/b (Hilfe, eine Fehlerzeile) | TC-31, TC-32, TC-32b, TC-34 | ✅ |
-| NFR-02c (Erstnutzer ≤ 5 min) | AT-08 (manuell) | ✏️ noch durchzuführen |
+| NFR-02c (Erstnutzer ≤ 5 min) | AT-08 (manuell) | ❌ 6 min mit Hilfe. Ursache: missverständliche README unter Windows, behoben in v1.0; Nachtest offen |
 | NFR-03 (kein Netzwerk) | TC-33 | ✅ |
 | NFR-04 (ruff, Docstrings, Testbarkeit) | ruff, Komponententests mit Test-Doubles | ✅ 0 Befunde |
-| NFR-05 (nur Standardbibliothek) | `dependencies = []`, CI-Matrix | ✅ lokal, ✏️ CI-Ergebnis eintragen |
+| NFR-05 (nur Standardbibliothek) | `dependencies = []`, CI-Matrix | ✅ Linux und Windows (CI); macOS nicht geprüft |
 
 ## 2 Überdeckung
 Anweisungsüberdeckung **100 %** in allen Modulen von `src/lernzeitplaner`, gemessen mit `trace` aus

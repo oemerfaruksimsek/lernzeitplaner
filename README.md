@@ -16,13 +16,28 @@ python -m pip install -e .        # stellt den Befehl lzp bereit
 
 ## Bedienung in 5 Schritten
 
+Jeder Befehl beginnt mit **`python -m lernzeitplaner`**. Diese Schreibweise funktioniert auf jedem
+Betriebssystem. Den ganzen Befehl einschließlich dieses Anfangs kopieren:
+
 ```bash
-lzp modul-neu "Software Engineering" --ects 5   # 1. Modul anlegen (bekommt ID 1)
-lzp pruefung-neu 1 2027-02-10 --stunden 30      # 2. Prüfung + Lernziel erfassen
-lzp planen 1 2027-01-20 90                      # 3. Lernzeit einplanen (Minuten)
-lzp lernen 1 60 --notiz "UML-Diagramme"         # 4. Gelernte Zeit erfassen (heute)
-lzp auswertung                                  # 5. Soll-Ist-Vergleich ansehen
+python -m lernzeitplaner modul-neu "Software Engineering" --ects 5   # 1. Modul anlegen (ID 1)
+python -m lernzeitplaner pruefung-neu 1 2027-02-10 --stunden 30      # 2. Prüfung + Lernziel
+python -m lernzeitplaner planen 1 2027-01-20 90                      # 3. Lernzeit einplanen (Minuten)
+python -m lernzeitplaner lernen 1 60 --notiz "UML-Diagramme"         # 4. Gelernte Zeit erfassen
+python -m lernzeitplaner auswertung                                  # 5. Soll-Ist-Vergleich
 ```
+
+Nach Schritt 5 erscheint eine Tabelle, z. B.:
+
+```
+Modul                | Ziel (h) | geplant (h) | gelernt (h) | Erfüllt
+Software Engineering | 30.0     | 1.5         | 1.0         | 3 %
+```
+
+**Kurzform:** Nach `pip install -e .` gibt es auf vielen Systemen den Befehl `lzp`, z. B.
+`lzp auswertung`. Unter Windows wird er oft nicht gefunden (Ordner `Scripts` fehlt im PATH). Dann
+die lange Form oben verwenden. **Nur `python modul-neu …` ohne `-m lernzeitplaner` funktioniert
+nicht.**
 
 | Weitere Befehle | Zweck |
 |-----------------|-------|
@@ -31,9 +46,7 @@ lzp auswertung                                  # 5. Soll-Ist-Vergleich ansehen
 | `lzp modul-loeschen <id>` | Modul samt Prüfung und Lerneinheiten löschen |
 | `lzp <befehl> --help` | Hilfe zu jedem Befehl |
 
-**Windows:** Wird der Befehl `lzp` nach der Installation nicht gefunden (Ordner `Scripts` fehlt im
-PATH), funktioniert jeder Befehl auch als `python -m lernzeitplaner …`, z. B.
-`python -m lernzeitplaner auswertung`.
+(Unter Windows jeweils `python -m lernzeitplaner` statt `lzp`.)
 
 Die Daten liegen lokal in `~/.lernzeitplaner.db`. Einen anderen Speicherort legen `--db pfad.db` oder
 die Umgebungsvariable `LZP_DB` fest. Ohne Installation funktioniert auch
