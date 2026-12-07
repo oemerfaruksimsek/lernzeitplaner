@@ -1,0 +1,25 @@
+// UML-Use-Case-Diagramm Lernzeitplaner (Graphviz).
+// Rendern: dot -Tsvg use-case-diagramm.dot -o use-case-diagramm.svg
+digraph UseCases {
+  rankdir=LR;
+  fontname="Helvetica"; node [fontname="Helvetica"]; edge [fontname="Helvetica", fontsize=10];
+
+  studi [shape=none, label="🧍\nStudierende:r", fontsize=14];
+  uhr   [shape=none, label="🧍\nSystemuhr\n«secondary»", fontsize=14];
+
+  subgraph cluster_system {
+    label="Lernzeitplaner"; labelloc=t; style=rounded;
+    uc1 [shape=ellipse, label="UC-01\nModul verwalten"];
+    uc2 [shape=ellipse, label="UC-02\nPrüfung erfassen"];
+    uc3 [shape=ellipse, label="UC-03\nLerneinheit planen"];
+    uc4 [shape=ellipse, label="UC-04\nGelernte Zeit erfassen"];
+    uc5 [shape=ellipse, label="UC-05\nFortschritt auswerten"];
+    inc [shape=ellipse, label="Tagesplanung\nprüfen"];
+    ext [shape=ellipse, label="Überplanung\nmelden"];
+  }
+
+  studi -> {uc1 uc2 uc3 uc4 uc5} [arrowhead=none];
+  {uc2 uc4 uc5} -> uhr [arrowhead=none];
+  uc3 -> inc [style=dashed, arrowhead=vee, label="«include»"];
+  ext -> inc [style=dashed, arrowhead=vee, label="«extend»\n[Summe > 480 min]"];
+}
