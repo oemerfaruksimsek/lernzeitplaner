@@ -27,7 +27,7 @@ from lernzeitplaner.repository.interfaces import (
 SCHEMA = """
 CREATE TABLE IF NOT EXISTS module (
     id    INTEGER PRIMARY KEY AUTOINCREMENT,
-    name  TEXT    NOT NULL UNIQUE
+    name  TEXT    NOT NULL UNIQUE COLLATE NOCASE
                   CHECK (length(trim(name)) > 0),
     ects  INTEGER NOT NULL CHECK (ects BETWEEN 1 AND 30)
 );
@@ -104,7 +104,7 @@ class SqliteModuleRepository(ModuleRepository):
     def get_by_name(self, name: str) -> Module | None:
         """Siehe ModuleRepository.get_by_name."""
         row = self._connection.execute(
-            "SELECT name, ects, id FROM module WHERE name = ?",
+            "SELECT name, ects, id FROM module WHERE name = ? COLLATE NOCASE",
             (name,),
         ).fetchone()
         return Module(*row) if row else None

@@ -68,3 +68,7 @@ CREATE INDEX IF NOT EXISTS idx_session_day ON study_session(day);
   Obsession* (Datum als String) vermieden.
 - **Regeln doppelt abgesichert**: Im Code gibt es verständliche Fehlermeldungen, in der Datenbank
   `CHECK` und `UNIQUE` für die Integrität, auch wenn die Datei von außen geändert wird.
+
+- **`COLLATE NOCASE`** beim Modulnamen: Eindeutigkeit ohne Unterscheidung der Groß- und
+  Kleinschreibung (REQ-02, Korrektur zu BUG-01). Einschränkung: SQLite behandelt so nur
+  ASCII-Buchstaben, „Ä“ und „ä“ gelten weiterhin als verschieden.

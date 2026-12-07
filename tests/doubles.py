@@ -51,8 +51,9 @@ class FakeModuleRepository(ModuleRepository):
         return self.items.get(module_id)
 
     def get_by_name(self, name: str) -> Module | None:
+        wanted = name.casefold()
         for module in self.items.values():
-            if module.name == name:
+            if module.name.casefold() == wanted:
                 return module
         return None
 

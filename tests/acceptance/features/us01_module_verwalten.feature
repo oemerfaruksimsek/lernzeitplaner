@@ -18,6 +18,11 @@ Funktionalität: Module verwalten
     Wenn ich `lzp modul-neu "SE" --ects 5` ausführe
     Dann erscheint eine Fehlermeldung mit "existiert bereits"
 
+  Szenario: AT-01.3b Gleicher Name in anderer Schreibweise wird abgelehnt
+    Angenommen das Modul "SE" mit 5 ECTS existiert
+    Wenn ich `lzp modul-neu "se" --ects 5` ausführe
+    Dann erscheint eine Fehlermeldung mit "existiert bereits"
+
   Szenario: AT-01.4 Löschen entfernt Prüfung und Lerneinheiten
     Angenommen das Modul "SE" mit 5 ECTS existiert
     Und für Modul 1 ist eine Prüfung am "2027-02-10" mit 30 Stunden erfasst

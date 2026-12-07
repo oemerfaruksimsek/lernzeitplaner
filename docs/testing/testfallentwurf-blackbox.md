@@ -8,7 +8,7 @@ Grenzwerte ergänzen. **Jeder Testfall enthält höchstens eine ungültige Klass
 
 | Merkmal (Anforderung) | Gültige Klassen | Ungültige Klassen |
 |-----------------------|-----------------|-------------------|
-| **1 Modulname** (REQ-02) | 1.1 nicht leer und noch nicht vergeben | 1.a leer oder nur Leerzeichen · 1.b gleicher Name vorhanden |
+| **1 Modulname** (REQ-02) | 1.1 nicht leer und noch nicht vergeben | 1.a leer oder nur Leerzeichen · 1.b gleicher Name vorhanden · 1.c gleicher Name in anderer Schreibweise vorhanden |
 | **2 ECTS** (REQ-03) | 2.1: 1 ≤ x ≤ 30 | 2.a: x < 1 · 2.b: x > 30 · 2.c: keine ganze Zahl (z. B. „fünf“) |
 | **3 Prüfungsdatum** (REQ-07) | 3.1: Datum ≥ heute | 3.a: Datum < heute · 3.b: kein gültiges Format (z. B. 10.02.2027) |
 | **4 Lernziel in h** (REQ-07) | 4.1: h > 0 | 4.a: h ≤ 0 |
@@ -56,6 +56,7 @@ durch 0 geteilt würde.
 | Klasse | Testfälle |
 |--------|-----------|
 | 1.1, 1.a, 1.b | TC-01, TC-06, AT-01.1–01.3 |
+| 1.c | TC-06b, TC-23, AT-01.3b |
 | 2.1, 2.a, 2.b | TC-02 |
 | 2.c, 3.b | argparse (Typfehler) bzw. TC-32b |
 | 3.1, 3.a | TC-08, AT-02.1, AT-02.2 |
