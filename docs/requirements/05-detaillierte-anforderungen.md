@@ -14,7 +14,7 @@ Abb. 2.7):
 | ID | Detaillierte Anforderung | verfeinert | Abhängig von |
 |----|--------------------------|------------|--------------|
 | REQ-01 | Das System muss Studierenden die Möglichkeit bieten, ein Modul mit Namen und ECTS-Punkten anzulegen. | US-01 | – |
-| REQ-02 | Falls der Modulname nach Entfernen der Leerzeichen am Rand leer ist oder bereits ein Modul mit diesem Namen existiert, muss das System das Anlegen ablehnen und eine Fehlermeldung ausgeben. | US-01 | REQ-01 |
+| REQ-02 | Falls der Modulname nach Entfernen der Leerzeichen am Rand leer ist oder bereits ein Modul mit diesem Namen existiert (ohne Unterscheidung von Groß-/Kleinschreibung), muss das System das Anlegen ablehnen und eine Fehlermeldung ausgeben. | US-01 | REQ-01 |
 | REQ-03 | Falls die ECTS-Punkte keine ganze Zahl zwischen 1 und 30 sind, muss das System das Anlegen ablehnen und eine Fehlermeldung ausgeben. | US-01 | REQ-01 |
 | REQ-04 | Das System muss Studierenden die Möglichkeit bieten, alle Module mit ID, Name und ECTS aufzulisten. | US-01 | REQ-01 |
 | REQ-05 | Das System muss Studierenden die Möglichkeit bieten, ein Modul anzugeben und zu löschen. Dabei muss das System die zugehörige Prüfung und alle Lerneinheiten des Moduls mitlöschen. | US-01 | REQ-01 |

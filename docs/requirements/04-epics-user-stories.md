@@ -25,7 +25,7 @@ Als Studierende möchte ich meine Module anlegen, auflisten und löschen, **um**
 Modul organisieren zu können.
 - **AC-01.1** Gegeben keine Module, wenn ich „Software Engineering“ mit 5 ECTS anlege, dann erscheint es in der Modulliste mit der ID 1.
 - **AC-01.2** Wenn ich ein Modul mit leerem Namen anlege, dann erscheint `Fehler: Name darf nicht leer sein.` und es wird nichts gespeichert.
-- **AC-01.3** Gegeben das Modul „SE“ existiert, wenn ich erneut „SE“ anlege, dann erscheint eine Fehlermeldung, die „existiert bereits“ enthält.
+- **AC-01.3** Gegeben das Modul „SE“ existiert, wenn ich erneut „SE“ anlege, dann erscheint eine Fehlermeldung, die „existiert bereits“ enthält. Das gilt auch für „se“ (AC ergänzt nach BUG-01, siehe [10-validierung.md](10-validierung.md)).
 - **AC-01.4** Gegeben ein Modul mit Prüfung und Lerneinheiten, wenn ich es lösche, dann sind auch seine Prüfung und Lerneinheiten entfernt.
 
 **US-02 Prüfung erfassen**

@@ -51,3 +51,4 @@ ruff check . && ruff format --check .        # Coding-Standard prüfen
 | Architektur | [docs/architecture/](docs/architecture/README.md) |
 | Detailentwurf | [docs/design/](docs/design/README.md) |
 | Implementierung (Coding-Standard) | [docs/implementation/coding-standard.md](docs/implementation/coding-standard.md), Code in [src/](src/) |
+| Tests | [docs/testing/](docs/testing/testkonzept.md), Code in [tests/](tests/) |

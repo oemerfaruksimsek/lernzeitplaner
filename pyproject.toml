@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "lernzeitplaner"
-version = "0.3.0"
+version = "0.9.0"
 description = "Prüfungen und Module erfassen, Lernzeit planen und auswerten."
 requires-python = ">=3.10"
 dependencies = []

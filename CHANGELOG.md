@@ -3,6 +3,19 @@
 Format nach [Keep a Changelog](https://keepachangelog.com/de/1.1.0/), Versionen nach
 [Semantic Versioning](https://semver.org/lang/de/).
 
+## [0.9.0] – Qualitätssicherung
+### Hinzugefügt
+- Integrationstests mit SQLite (TC-20 bis TC-23), Systemtests inkl. NFR (TC-30 bis TC-33)
+- Akzeptanztests als Gherkin-Szenarien (AT-01 bis AT-07) mit kleinem Runner auf Basis von unittest
+- Testfallentwurf Blackbox (Äquivalenzklassen, Grenzwerte, Kombinationen) und Whitebox (CFG, C0/C1)
+- Exploratives Testen, statische QS, Testbericht
+### Behoben
+- Modulnamen sind jetzt ohne Unterscheidung von Groß-/Kleinschreibung eindeutig (#6, BUG-01).
+  REQ-02 und AC-01.3 wurden präzisiert.
+### Bekannt
+- `|` im Modulnamen verschiebt die Tabellenausgabe (#7).
+- Lernziele unter 0,05 h werden als 0.0 angezeigt (#8).
+
 ## [0.3.0] – Implementierung
 ### Hinzugefügt
 - Lauffähige CLI `lzp` mit allen Befehlen für REQ-01 bis REQ-13
