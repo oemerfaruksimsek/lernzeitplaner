@@ -88,8 +88,8 @@ PYTHONPATH=src python -m trace --count --missing --summary -C .trace \
 | `services/module_service.py` | 19 | 100 % | 100 % |
 | `services/clock.py` | 11 | 100 % | – |
 | `domain/models.py` | 74 | 100 % | 100 % |
-| `repository/sqlite.py` | 119 | 100 % | – |
-| `cli/app.py` | 173 | 100 % | – |
+| `repository/sqlite.py` | 126 | 100 % | – |
+| `cli/app.py` | 177 | 100 % | – |
 | `bootstrap.py` | 26 | 100 % | – |
 
 Anweisungsüberdeckung allein findet wenige Fehler (siehe Vorlesung). Sie zeigt hier vor allem,
